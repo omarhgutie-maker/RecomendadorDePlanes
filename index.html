@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recomendador de Planes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <h1>¿Qué plan le va mejor?</h1>
+
+        <div class="bloque">
+            <p class="pregunta">¿Cuántas personas usan internet en casa?</p>
+            <div class="chips" id="personas">
+                <div class="chip" data-val="1" onclick="selChip(this,'personas',false)">1 persona</div>
+                <div class="chip" data-val="2" onclick="selChip(this,'personas',false)">2 personas</div>
+                <div class="chip" data-val="4" onclick="selChip(this,'personas',false)">3 a 4 personas</div>
+                <div class="chip" data-val="6" onclick="selChip(this,'personas',false)">5 o más</div>
+            </div>
+        </div>
+
+        <div class="bloque">
+            <p class="pregunta">¿Cuántos dispositivos se conectan a la vez?</p>
+            <div class="chips" id="dispositivos">
+                <div class="chip" data-val="2" onclick="selChip(this,'dispositivos',false)">1 a 2</div>
+                <div class="chip" data-val="5" onclick="selChip(this,'dispositivos',false)">3 a 5</div>
+                <div class="chip" data-val="8" onclick="selChip(this,'dispositivos',false)">6 a 10</div>
+                <div class="chip" data-val="12" onclick="selChip(this,'dispositivos',false)">Más de 10</div>
+            </div>
+        </div>
+
+        <div class="bloque">
+            <p class="pregunta">¿Para qué usan principalmente el internet?</p>
+            <p class="subpregunta">Puedes elegir más de uno.</p>
+            <div class="chips" id="uso">
+                <div class="chip" data-val="streaming" onclick="selChip(this,'uso',true)">Streaming (Netflix, YouTube)</div>
+                <div class="chip" data-val="gaming" onclick="selChip(this,'uso',true)">Videojuegos online</div>
+                <div class="chip" data-val="trabajo" onclick="selChip(this,'uso',true)">Trabajo / videollamadas</div>
+                <div class="chip" data-val="redes" onclick="selChip(this,'uso',true)">Redes sociales</div>
+            </div>
+        </div>
+
+        <div class="bloque">
+            <p class="pregunta">¿Le interesa agregar televisión?</p>
+            <div class="chips" id="tv">
+                <div class="chip" data-val="no" onclick="selChip(this,'tv',false)">No, solo internet</div>
+                <div class="chip" data-val="si" onclick="selChip(this,'tv',false)">Sí, con TV</div>
+            </div>
+        </div>
+
+        <div class="bloque oculto" id="bloque-contenido">
+            <p class="pregunta">¿Qué contenido le interesa ver?</p>
+            <p class="subpregunta">Puedes elegir más de uno.</p>
+            <div class="chips" id="contenido">
+                <div class="chip" data-val="peliculas" onclick="selChip(this,'contenido',true)">Películas y series</div>
+                <div class="chip" data-val="deportes_nac" onclick="selChip(this,'contenido',true)">Deportes nacionales</div>
+                <div class="chip" data-val="deportes_int" onclick="selChip(this,'contenido',true)">Deportes internacionales</div>
+                <div class="chip" data-val="infantil" onclick="selChip(this,'contenido',true)">Infantil</div>
+                <div class="chip" data-val="infantil_premium" onclick="selChip(this,'contenido',true)">Infantil Premium</div>
+                <div class="chip" data-val="documentales" onclick="selChip(this,'contenido',true)">Documentales</div>
+                <div class="chip" data-val="noticias" onclick="selChip(this,'contenido',true)">Noticias</div>
+            </div>
+        </div>
+
+        <button onclick="recomendar()">Ver plan recomendado</button>
+
+        <div id="resultado"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
